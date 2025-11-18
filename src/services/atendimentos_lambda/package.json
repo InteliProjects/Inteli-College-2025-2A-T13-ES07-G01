@@ -1,0 +1,30 @@
+{
+  "name": "atendimentos-lambda",
+  "version": "1.0.0",
+  "description": "Lambda function for managing atendimentos data",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "package": "npm run build && powershell Compress-Archive -Path dist/,node_modules/ -DestinationPath function.zip -Force",
+    "package:unix": "npm run build && zip -r function.zip dist/ node_modules/",
+    "test": "npm run build && node dist/test.js",
+    "test:jest": "jest"
+  },
+  "dependencies": {
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/aws-lambda": "^8.10.119",
+    "@types/node": "^20.5.0",
+    "@types/pg": "^8.10.2",
+    "typescript": "^5.1.6"
+  },
+  "keywords": [
+    "lambda",
+    "aws",
+    "postgresql",
+    "atendimentos"
+  ],
+  "author": "",
+  "license": "MIT"
+}

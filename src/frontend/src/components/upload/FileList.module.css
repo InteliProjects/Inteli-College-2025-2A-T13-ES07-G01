@@ -1,0 +1,79 @@
+.fileList {
+  margin: 0;
+  width: 100%;
+}
+
+.tableWrapper {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+}
+
+.dataTable {
+  margin: 0;
+}
+
+.paginationWrapper {
+  padding: 12px 14px;
+  display: flex;
+  justify-content: center;
+  border-top: 1px solid #e2e8f0;
+  background: #fafafa;
+}
+
+/* Estilos específicos para a tabela de uploads */
+:global(.dataTableContainer) .tableWrapper {
+  border: none;
+  border-radius: 0;
+}
+
+:global(.dataTableContainer) .dataTable {
+  border-radius: 0;
+}
+
+:global(.dataTableContainer) .tableHeaderRow {
+  background: #fafafa;
+}
+
+:global(.dataTableContainer) .tableHeader {
+  color: #475569;
+  font-weight: 600;
+  padding: 14px 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+:global(.dataTableContainer) .tableCell {
+  padding: 14px 16px;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+:global(.dataTableContainer) .linkButton {
+  color: #003366;
+  text-decoration: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: inherit;
+}
+
+:global(.dataTableContainer) .linkButton:hover {
+  color: #1e40af;
+  text-decoration: underline;
+}
+
+:global(.dataTableContainer) .statusBadge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+:global(.dataTableContainer) .statusBadge[style*="background-color: #d1fae5"] {
+  background: #e6fbe6 !important;
+  color: #0f9d58 !important;
+}
+
+:global(.dataTableContainer) .statusBadge[style*="background-color: #fee2e2"] {
+  background: #ffe7ea !important;
+  color: #e11d48 !important;
+}

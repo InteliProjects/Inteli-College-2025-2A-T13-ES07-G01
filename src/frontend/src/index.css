@@ -1,0 +1,38 @@
+/* Fonte Roboto */
+@import url("https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap");
+
+/* Reset global */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto", sans-serif;
+}
+
+/* Layout base */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #f5f6fa;
+  color: #333;
+}
+
+/* Regras globais responsivas seguras */
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Evita estouro horizontal em layouts estreitos */
+html, body, #root {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Tipografia levemente ajustada em telas menores */
+@media (max-width: 640px) {
+  body {
+    font-size: 14px;
+  }
+}

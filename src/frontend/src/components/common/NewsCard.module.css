@@ -1,0 +1,54 @@
+.newsCard {
+  display: flex;
+  align-items: center;
+  background: #f7f7f8;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: background 0.2s ease-in-out;
+}
+
+.newsCard:hover {
+  background: #ececec;
+}
+
+.newsImage {
+  width: 90px;
+  height: 90px;
+  border-radius: 6px;
+  object-fit: cover;
+  margin-right: 12px;
+}
+
+.newsContent {
+  flex: 1;
+}
+
+.newsTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+  color: #000;
+}
+
+.newsDescription {
+  font-size: 14px;
+  color: #444;
+  margin: 0;
+}
+
+.newsDate {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: #333;
+  margin-left: 12px;
+  white-space: nowrap;
+}
+
+.newsArrow {
+  font-size: 16px;
+  font-weight: bold;
+}

@@ -1,0 +1,400 @@
+.filterClearBtn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #fef2f2;
+  color: #dc2626;
+  border: none;
+  border-radius: 8px;
+  padding: 0.45rem 1.1rem;
+  font-size: 1.04rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.18s, color 0.18s;
+  box-shadow: 0 1px 4px rgba(220,38,38,0.04);
+}
+/* Container */
+.filterContainer {
+  position: relative;
+  display: inline-block;
+  overflow: visible;
+}
+
+/* Botão Principal */
+.filterButton {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  font-weight: 500;
+  color: #374151;
+}
+
+.filterButton:hover:not(:disabled) {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.filterButtonActive {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.filterButton:disabled,
+.filterButtonDisabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tamanhos do Botão */
+.filterBtnSmall {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.875rem;
+  height: 36px;
+}
+
+.filterBtnMedium {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  height: 44px;
+}
+
+.filterBtnLarge {
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  height: 52px;
+}
+
+/* Variantes do Botão */
+.filterBtnOutline {
+  background: transparent;
+  border-color: #6b7280;
+  color: #6b7280;
+}
+
+.filterBtnOutline:hover:not(:disabled) {
+  background: #f9fafb;
+  border-color: #374151;
+  color: #374151;
+}
+
+.filterBtnGhost {
+  background: transparent;
+  border: none;
+  color: #6b7280;
+}
+
+.filterBtnGhost:hover:not(:disabled) {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+/* Elementos do Botão */
+.filterLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+}
+
+.filterCount {
+  font-weight: 600;
+  color: #3b82f6;
+}
+
+.filterChevron {
+  transition: transform 0.2s ease;
+}
+
+.filterChevronOpen {
+  transform: rotate(180deg);
+}
+
+/* Dropdown */
+.filterDropdown {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  min-width: 280px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  overflow: hidden;
+  animation: filterDropdownOpen 0.15s ease-out;
+}
+
+@keyframes filterDropdownOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header do Dropdown */
+.filterDropdownHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border-bottom: 1px solid #f3f4f6;
+  background: #f9fafb;
+}
+
+.filterDropdown {
+  position: absolute;
+  top: 110%;
+  right: 0;
+  z-index: 1001;
+  min-width: 340px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.18);
+  border: 1px solid #e5e7eb;
+  padding: 1.2rem 1.2rem 1rem 1.2rem;
+  margin-top: 0.5rem;
+  overflow: visible;
+  transition: box-shadow 0.2s;
+}
+
+.filterClearBtn:hover {
+  background: #fecaca;
+  color: #b91c1c;
+}
+
+/* Conteúdo do Dropdown */
+.filterDropdownContent {
+  max-height: 800rem;
+  overflow-y: auto;
+  overflow-x: visible;
+  padding: 0.5rem 0.2rem 0.5rem 0.2rem;
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+/* Grupo de Filtros */
+.filterGroup {
+  margin-bottom: 1rem;
+}
+
+.filterGroup:last-child {
+  margin-bottom: 0;
+}
+
+.filterGroupTitle {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #2563eb;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-bottom: 1.5px solid #e5e7eb;
+  padding-bottom: 0.3rem;
+  padding-left: 0.2rem;
+}
+
+/* Opções de Filtro */
+.filterOptions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.filterOption {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  cursor: pointer;
+  padding: 0.45rem 0.7rem;
+  border-radius: 10px;
+  transition: background 0.15s;
+  font-size: 1.04rem;
+  min-height: 44px;
+}
+
+.filterOption:hover {
+  background: #e0e7ff;
+}
+
+.filterOptionSelected {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.filterInput {
+  display: none;
+}
+
+.filterCheckbox {
+  width: 26px;
+  height: 26px;
+  border: 2.5px solid #d1d5db;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+  background: #f8fafc;
+}
+
+.filterOptionSelected .filterCheckbox {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: white;
+  box-shadow: 0 2px 8px rgba(37,99,235,0.08);
+}
+
+.filterOptionLabel {
+  flex: 1;
+  font-size: 1.08rem;
+  line-height: 1.5;
+  white-space: nowrap;
+  overflow: visible;
+  text-overflow: clip;
+  min-width: 0;
+  color: #1e293b;
+}
+
+.filterOptionCount {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Footer do Dropdown */
+.filterDropdownFooter {
+  display: flex;
+  gap: 0.5rem;
+  padding: 1rem;
+  border-top: 1px solid #f3f4f6;
+  background: #f9fafb;
+}
+
+.filterCancelBtn,
+.filterApplyBtn {
+  flex: 1;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.filterCancelBtn {
+  background: #f3f4f6;
+  color: #374151;
+}
+
+.filterCancelBtn:hover {
+  background: #e5e7eb;
+}
+
+.filterApplyBtn {
+  background: #3b82f6;
+  color: white;
+}
+
+.filterApplyBtn:hover {
+  background: #2563eb;
+}
+
+/* Scrollbar customizada */
+.filterDropdownContent::-webkit-scrollbar {
+  width: 6px;
+}
+
+.filterDropdownContent::-webkit-scrollbar {
+  width: 8px;
+}
+
+.filterDropdownContent::-webkit-scrollbar-track {
+  background: #f8fafc;
+  border-radius: 4px;
+}
+
+.filterDropdownContent::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+  border: 1px solid #f8fafc;
+}
+
+.filterDropdownContent::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Responsivo */
+@media (max-width: 640px) {
+  .filterDropdown {
+    min-width: 280px;
+    max-width: calc(100vw - 20px);
+    max-height: 400px;
+    left: auto;
+    right: 0;
+    transform: translateX(0);
+  }
+  
+  .filterDropdownContent {
+    max-height: 350px;
+  }
+  
+  .filterOption {
+    padding: 0.6rem 0.8rem;
+    min-height: 40px;
+  }
+  
+  .filterButton {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.85rem;
+  }
+  
+  .filterLabel {
+    white-space: nowrap;
+    overflow: visible;
+  }
+}
+
+@media (max-width: 480px) {
+  .filterDropdown {
+    min-width: 260px;
+    max-width: calc(100vw - 10px);
+    max-height: 350px;
+    left: auto;
+    right: 0;
+    transform: translateX(0);
+  }
+  
+  .filterDropdownContent {
+    max-height: 600px;
+  }
+  
+  .filterOption {
+    padding: 0.5rem 0.7rem;
+    min-height: 36px;
+    font-size: 0.85rem;
+  }
+  
+  .filterButton {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Para telas muito grandes, garante que o dropdown não fique muito largo */
+@media (min-width: 1200px) {
+  .filterDropdown {
+    max-width: 500px;
+  }
+}

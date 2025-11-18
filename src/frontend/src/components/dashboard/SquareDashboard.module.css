@@ -1,0 +1,68 @@
+/* Componente SquareDashboard - Card base */
+.card {
+  background: white;
+  border-radius: 1rem;
+  padding: 1rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e5e7eb;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  height: 6rem;
+  transition: box-shadow 0.3s;
+  cursor: pointer;
+}
+
+.card:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.cardContent {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 100%;
+}
+
+.cardTitle {
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.cardIcon {
+  background: #10b981;
+  padding: 0.6rem;
+  border-radius: 50%;
+  color: white;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsividade para telas muito pequenas */
+@media (max-width: 480px) {
+  .card {
+    height: 5.5rem;
+    padding: 0.85rem;
+  }
+  .cardValue {
+    font-size: 1.5rem;
+  }
+  .cardIcon {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+}

@@ -1,0 +1,324 @@
+/* Layout macro da página */
+.page {
+  display: flex;
+  min-height: 100vh;
+  background-color: #f9fafb; /* Um cinza mais suave */
+}
+
+/* Sidebar Fixa e com transição */
+.sidebarWrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 260px;
+  height: 100vh;
+  z-index: 1000;
+  flex-shrink: 0;
+  transition: width 0.3s ease;
+}
+.sidebarWrapper.collapsed {
+  width: 80px; /* Largura da sidebar recolhida */
+}
+
+
+/* Container do Conteúdo com transição */
+.contentWrapper {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin-left: 260px;
+  transition: margin-left 0.3s ease;
+}
+.contentWrapper.collapsed {
+  margin-left: 80px; /* Espaço para a sidebar recolhida */
+}
+
+
+/* Header */
+.headerContainer {
+  flex-shrink: 0;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  z-index: 10;
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+}
+
+/* Área de conteúdo principal */
+.mainContent {
+  flex-grow: 1;
+  padding: 1.5rem; /* Mais espaçamento */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  min-height: 0; 
+}
+
+/* --- ESTILOS DO FORMULÁRIO --- */
+
+.formContainerUpload {
+  background: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  width: 100%;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #e5e7eb;
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: flex-start; /* Alinha os blocos pelo topo */
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.fullWidth {
+  flex-basis: 100%; 
+  margin-bottom: 8px;
+}
+
+.formContainerUpload h2 {
+  text-align: left; /* Alinhamento mais profissional */
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+}
+
+/* Bloco de campo de formulário (label + input) */
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px; 
+  flex-grow: 1; /* Faz os campos crescerem para preencher o espaço */
+  min-width: 180px; /* Ponto de quebra para responsividade */
+}
+
+.formField label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #374151;
+}
+
+.formField input,
+.formField select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+  height: 42px; /* Altura padrão para todos os campos */
+}
+
+.formField input:focus,
+.formField select:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+/* Estilo para o campo de Duração */
+.durationDisplay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 12px;
+  background-color: #f9fafb;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+  color: #4b5563;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.durationDisplay svg {
+  color: #6b7280;
+}
+
+
+/* Input de ficheiro customizado */
+.fileRowUpload {
+  display: flex;
+  align-items: center;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  height: 42px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden; /* Garante que os cantos fiquem arredondados */
+}
+
+.uploadButtonUpload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  height: 100%; 
+  padding: 0 14px;
+  background-color: #f9fafb;
+  color: #374151;
+  border-right: 1px solid #d1d5db;
+  flex-shrink: 0; /* Impede que o botão encolha */
+}
+.uploadButtonUpload:hover {
+  background-color: #f3f4f6;
+}
+
+.fileName {
+  padding: 0 12px;
+  font-size: 0.9rem;
+  color: #6b7280;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Botão de confirmação */
+.confirmButtonUpload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  height: 42px;
+  padding: 0 20px;
+  background-color: #3b82f6;
+  color: white;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+.confirmButtonUpload:hover {
+  background-color: #2563eb;
+}
+
+/* --- ESTILOS DA TABELA --- */
+
+.tableContainerUpload {
+  width: 100%;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  border: 1px solid #e5e7eb;
+  overflow-x: auto;
+  flex-grow: 1;
+  overflow-y: auto;
+  min-height: 300px;
+}
+
+.tableUpload {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tableUpload th, .tableUpload td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+  font-size: 0.9rem;
+}
+
+.tableUpload th {
+  background-color: #f9fafb;
+  font-weight: 600;
+  color: #4b5563;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.tableUpload td {
+  color: #374151;
+}
+
+/* Estilos para as mensagens de estado da tabela */
+.tableUpload td[colspan="6"] { /* ATUALIZADO PARA 6 COLUNAS */
+  text-align: center;
+  color: #6b7280;
+  padding: 2rem;
+  font-style: italic;
+}
+
+
+/* --- RESPONSIVIDADE --- */
+
+/* Telas de tablet - formulário fica vertical */
+@media (max-width: 1200px) { /* Ponto de quebra ajustado */
+  .formContainerUpload {
+    flex-direction: column;
+    align-items: stretch; /* Ocupa a largura total */
+    gap: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .page {
+    flex-direction: column;
+  }
+  .sidebarWrapper, .sidebarWrapper.collapsed {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+  .contentWrapper, .contentWrapper.collapsed {
+    margin-left: 0;
+    height: auto; 
+  }
+  .mainContent {
+    padding: 1rem;
+  }
+}
+
+.simpleError {
+  background-color: #fee2e2;
+  color: #b91c1c;
+  padding: 1rem;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.simpleError button {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  color: #b91c1c;
+  padding: 0 0.5rem;
+}
+
+/* Estilo para o botão flutuante de menu em mobile */
+.mobileMenuButton {
+  position: fixed;
+  bottom: 2rem;
+  right: 1.5rem;
+  z-index: 1001;
+  background: #003366;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(0, 51, 102, 0.4);
+  transition: all 0.2s ease;
+}
+
+.mobileMenuButton:hover {
+  background: #002244;
+  transform: scale(1.05);
+}

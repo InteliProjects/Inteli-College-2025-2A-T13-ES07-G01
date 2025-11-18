@@ -1,0 +1,74 @@
+.newsFeed {
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  width: 100%;
+  font-family: Arial, sans-serif;
+  height: 100%;
+}
+
+.newsFeedTitle {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #003366;
+}
+
+.newsFeedList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.newsFeedItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.newsFeedItem:last-child {
+  border-bottom: none;
+}
+
+.newsFeedItem:hover {
+  background: #f9fafb;
+}
+
+.newsFeedDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #00a86b;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.newsFeedContent {
+  display: flex;
+  flex-direction: column;
+}
+
+.newsFeedText {
+  font-size: 15px;
+  font-weight: 500;
+  color: #003366;
+  margin: 0;
+}
+
+.newsFeedDate {
+  font-size: 13px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.newsFeedEmpty {
+  font-size: 14px;
+  color: #777;
+  text-align: center;
+  padding: 20px 0;
+}

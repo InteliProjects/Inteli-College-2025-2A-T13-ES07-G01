@@ -1,0 +1,453 @@
+/* Container principal */
+.container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 9999;
+}
+
+/* Botão principal de ativar/desativar */
+.mainButton {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #003366;
+  background: white;
+  color: #003366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.mainButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.mainButton:active {
+  transform: translateY(0);
+}
+
+.mainButton.active {
+  background: linear-gradient(135deg, #003366, #002244);
+  color: white;
+  border-color: #002244;
+}
+
+.mainButton:focus-visible {
+  outline: 3px solid #ffa500;
+  outline-offset: 2px;
+}
+
+/* Controles adicionais */
+.controls {
+  display: flex;
+  gap: 6px;
+  background: white;
+  padding: 6px;
+  border-radius: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.controlButton {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #e0e0e0;
+  background: white;
+  color: #003366;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.controlButton:hover {
+  background: #f5f5f5;
+  border-color: #003366;
+}
+
+.controlButton:active {
+  transform: scale(0.95);
+}
+
+.controlButton:focus-visible {
+  outline: 2px solid #ffa500;
+  outline-offset: 2px;
+}
+
+/* Indicador de status */
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #003366, #002244);
+  color: white;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.pulse {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4caf50;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.7;
+  }
+}
+
+/* Modal de configurações - Overlay */
+.settingsOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  animation: overlayFadeIn 0.3s ease;
+}
+
+@keyframes overlayFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Modal de configurações */
+.settingsModal {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: modalSlideUp 0.3s ease;
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Header do modal */
+.settingsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px;
+  background: linear-gradient(135deg, #003366, #002244);
+  color: white;
+}
+
+.settingsHeader h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.closeButton {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.closeButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 2px;
+}
+
+/* Conteúdo do modal */
+.settingsContent {
+  padding: 24px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.settingGroup {
+  margin-bottom: 24px;
+}
+
+.settingGroup:last-child {
+  margin-bottom: 0;
+}
+
+.settingGroup label {
+  display: block;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 8px;
+}
+
+.settingGroup label strong {
+  color: #003366;
+}
+
+/* Sliders */
+.slider {
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: #e0e0e0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #003366;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.slider::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  background: #002244;
+}
+
+.slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #003366;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+}
+
+.slider::-moz-range-thumb:hover {
+  transform: scale(1.2);
+  background: #002244;
+}
+
+.slider:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid #ffa500;
+  outline-offset: 2px;
+}
+
+.slider:focus-visible::-moz-range-thumb {
+  outline: 2px solid #ffa500;
+  outline-offset: 2px;
+}
+
+.sliderLabels {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #666;
+}
+
+/* Checkbox personalizado */
+.checkboxLabel {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 8px !important;
+}
+
+.checkboxLabel input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  accent-color: #003366;
+}
+
+.checkboxLabel span {
+  font-weight: 400;
+}
+
+.helpText {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* Botão de teste */
+.testButton {
+  width: 100%;
+  padding: 12px;
+  border-radius: 8px;
+  border: 2px solid #003366;
+  background: white;
+  color: #003366;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.testButton:hover {
+  background: #003366;
+  color: white;
+}
+
+.testButton:active {
+  transform: scale(0.98);
+}
+
+.testButton:focus-visible {
+  outline: 2px solid #ffa500;
+  outline-offset: 2px;
+}
+
+/* Footer do modal */
+.settingsFooter {
+  padding: 16px 24px;
+  background: #f5f5f5;
+  border-top: 1px solid #e0e0e0;
+}
+
+.settingsFooter p {
+  margin: 0;
+  font-size: 13px;
+  color: #666;
+  text-align: center;
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .container {
+    bottom: 80px; /* Mais acima para não sobrepor com outros elementos */
+    right: 16px;
+  }
+
+  .mainButton {
+    width: 44px;
+    height: 44px;
+  }
+
+  .statusIndicator {
+    display: none; /* Esconde o indicador em telas pequenas */
+  }
+
+  .settingsModal {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .settingsHeader {
+    padding: 16px;
+  }
+
+  .settingsHeader h2 {
+    font-size: 16px;
+  }
+
+  .settingsContent {
+    padding: 20px;
+  }
+}
+
+/* Acessibilidade - Modo de alto contraste */
+@media (prefers-contrast: high) {
+  .mainButton {
+    border-width: 3px;
+  }
+
+  .slider::-webkit-slider-thumb,
+  .slider::-moz-range-thumb {
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px #003366;
+  }
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .controls,
+  .statusIndicator,
+  .settingsOverlay,
+  .settingsModal {
+    animation: none;
+  }
+
+  .pulse {
+    animation: none;
+  }
+
+  .mainButton:hover,
+  .controlButton:hover {
+    transform: none;
+  }
+}

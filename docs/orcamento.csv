@@ -1,0 +1,23 @@
+Categoria,Subcategoria,Quantidade,Unidade,Valor Unitário (BRL),Total (BRL),Observações
+Mão de obra,Tech Lead,100,hora,200,20000,1 pessoa x 100h
+Mão de obra,Backend,200,hora,140,28000,2 pessoas x 100h
+Mão de obra,Frontend,200,hora,130,26000,2 pessoas x 100h
+Mão de obra,Data/ML,100,hora,180,18000,1 pessoa x 100h
+Mão de obra,DevOps/Cloud,100,hora,170,17000,1 pessoa x 100h
+Mão de obra,QA/Automation,100,hora,90,9000,1 pessoa x 100h
+Insumos,AssemblyAI (10 semanas),1,lote,13708,13708,Proporção 10/13 das estimativas de 3 meses
+Insumos,AWS (RDS S3 Lambda API Gateway SQS ECS/SageMaker mínimos) (10 semanas),1,lote,4671,4671,Proporção 10/13 das estimativas de 3 meses
+Insumos,OSS (FastAPI React Vite Transformers Torch),1,lote,0,0,Sem custo de licença
+Despesas,Marketing/divulgação,1,lote,2000,2000,Lançamento e materiais
+Despesas,Atendimento/CS inicial,1,lote,1500,1500,Onboarding e suporte
+Despesas,Domínio/SSL (rateio 3 meses),1,lote,25,25,
+Despesas,Overhead administrativo (10% sobre mão de obra),1,lote,11800,11800,
+Subtotal,Custos diretos (mão de obra + insumos),,,,136379,Somatório mão de obra + insumos
+Subtotal,Despesas operacionais,,,,15325,Somatório despesas
+Subtotal,Base p/ impostos (custos + despesas),,,,151704,Base tributável estimada
+Impostos,Tributos (por dentro) 15% sobre receita,1,lote,35008.62,35008.62,Imposto embutido no preço (gross-up)
+Subtotal,Com impostos (base + impostos),,,,186712.62,Base + impostos com imposto por dentro
+Lucro,Lucro (25% sobre base + impostos),1,lote,46678.15,46678.15,
+Preço,Preço final (sem contingência),,,,233390.77,Arredondar proposta a R$ 233.000
+Reserva,Contingência técnica (7,5% do preço),1,lote,17504.31,17504.31,Reserva para riscos e variações
+Preço,Preço final com contingência,,,,250895.08,Arredondar proposta a R$ 251.000
